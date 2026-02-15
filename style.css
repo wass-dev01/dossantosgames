@@ -1,0 +1,86 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+    background: #0b0b0f;
+    color: white;
+}
+
+header {
+    text-align: center;
+    font-size: 2.4rem;
+    font-weight: 600;
+    padding: 24px;
+    letter-spacing: .5px;
+}
+
+#grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 22px;
+    padding: 30px;
+}
+
+#grid img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 22px;
+    cursor: pointer;
+    transition: transform .25s ease, box-shadow .25s ease;
+    box-shadow: 0 8px 22px rgba(0,0,0,.45);
+}
+
+#grid img:hover {
+    transform: scale(1.06);
+    box-shadow: 0 18px 40px rgba(0,0,0,.6);
+}
+
+#player {
+    display: none;
+    width: 100vw;
+    height: 100vh;
+    background: black;
+}
+
+iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+#back {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    width: 46px;
+    height: 46px;
+    background: rgba(255,255,255,.15);
+    backdrop-filter: blur(12px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    cursor: pointer;
+    z-index: 100;
+}
+
+/* 📱 iPad optimisation */
+@media (min-width: 768px) {
+    header {
+        font-size: 3rem;
+    }
+
+    #grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        padding: 40px;
+    }
+
+    #grid img {
+        border-radius: 26px;
+    }
+}
